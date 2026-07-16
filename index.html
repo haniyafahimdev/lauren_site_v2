@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lauren — Nail Tech in Austin, TX</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,500&family=Inter:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0b1f17;
+    --bg-deep:#071410;
+    --ivory:#f6f2e7;
+    --ivory-deep:#132a20;
+    --card:#12291f;
+    --ink:#f1e9d8;
+    --ink-soft:#b3a68e;
+    --emerald:#153428;
+    --emerald-soft:#2d5744;
+    --gold:#c9a961;
+    --gold-soft:#e6cc8f;
+    --line:rgba(201,169,97,0.18);
+    --line-gold:rgba(201,169,97,0.45);
+    --max-w:1240px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0; color:var(--ink); font-family:'Inter',sans-serif; font-weight:300;
+    background-color:var(--bg);
+    background-image:
+      radial-gradient(ellipse 900px 500px at 12% -8%, rgba(201,169,97,0.07), transparent 60%),
+      radial-gradient(ellipse 700px 500px at 100% 10%, rgba(45,87,68,0.35), transparent 60%),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");
+    background-attachment:fixed;
+  }
+  h1,h2,h3{font-family:'Playfair Display',serif; font-weight:600; margin:0; color:var(--ink); letter-spacing:-0.01em;}
+  a{color:inherit; text-decoration:none;}
+  img{max-width:100%; display:block;}
+  .wrap{max-width:var(--max-w); margin:0 auto; padding:0 32px;}
+  button{font-family:inherit;}
+  .mono{font-family:'Space Mono',monospace;}
+  .eyebrow{font-family:'Space Mono',monospace; font-size:0.72rem; letter-spacing:0.14em; text-transform:uppercase; color:var(--gold); display:inline-block;}
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important; scroll-behavior:auto !important;}
+  }
+
+  /* ---------- gold shimmer sparkles (signature touch) ---------- */
+  .sparkle{position:absolute; pointer-events:none; opacity:0; animation:sparkle-twinkle 3.6s ease-in-out infinite;}
+  .sparkle svg{width:100%; height:100%; display:block;}
+  @keyframes sparkle-twinkle{
+    0%, 100%{opacity:0; transform:scale(0.5) rotate(0deg);}
+    50%{opacity:0.9; transform:scale(1) rotate(12deg);}
+  }
+  @media (prefers-reduced-motion: reduce){ .sparkle{animation:none; opacity:0.5;} }
+
+  /* ---------- topbar (static, in-flow — not a floating pill) ---------- */
+  .topbar{position:sticky; top:0; z-index:100; background:rgba(11,31,23,0.92); backdrop-filter:blur(10px); border-bottom:1px solid var(--line);}
+  .topbar-inner{display:flex; align-items:center; justify-content:space-between; padding:18px 32px; gap:24px;}
+  .brand{display:flex; align-items:center; gap:10px;}
+  .brand svg{width:26px; height:26px;}
+  .brand-word{font-family:'Playfair Display',serif; font-style:italic; font-size:1.3rem; color:var(--gold-soft); line-height:1;}
+  .brand-sub{display:block; font-family:'Space Mono',monospace; font-size:0.56rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--gold); margin-top:3px;}
+  nav ul{list-style:none; display:flex; gap:30px; margin:0; padding:0;}
+  nav a{font-size:0.82rem; letter-spacing:0.03em; color:var(--ink-soft); transition:color .25s ease; padding-bottom:2px; border-bottom:1px solid transparent;}
+  nav a:hover{color:var(--gold-soft); border-color:var(--gold);}
+  .nav-cta{
+    font-size:0.78rem; letter-spacing:0.06em; text-transform:uppercase;
+    background:var(--emerald); color:var(--ivory); padding:11px 22px; border-radius:3px;
+    transition:background .25s ease;
+  }
+  .nav-cta:hover{background:var(--gold); color:var(--bg-deep);}
+  .menu-toggle{display:none; background:none; border:none; font-size:1.4rem; color:var(--gold); cursor:pointer; padding:6px 10px;}
+  .mobile-panel{display:none;}
+
+  /* ---------- buttons ---------- */
+  .btn-primary{
+    display:inline-flex; align-items:center; gap:10px;
+    padding:16px 32px; background:var(--emerald); color:var(--ivory);
+    font-size:0.8rem; letter-spacing:0.08em; text-transform:uppercase; font-weight:500;
+    border-radius:3px; transition:background .25s ease, transform .25s ease;
+  }
+  .btn-primary:hover{background:var(--gold); color:var(--bg-deep); transform:translateY(-2px);}
+  .btn-primary svg{width:14px; height:14px;}
+  .btn-ghost{
+    display:inline-flex; align-items:center; gap:10px;
+    padding:15px 30px; border:1px solid var(--line-gold); color:var(--gold-soft);
+    font-size:0.8rem; letter-spacing:0.08em; text-transform:uppercase; font-weight:500;
+    border-radius:3px; transition:background .25s ease, color .25s ease, border-color .25s ease;
+  }
+  .btn-ghost:hover{background:var(--gold); border-color:var(--gold); color:var(--bg-deep);}
+
+  /* ---------- cards (flat, hairline, real shadow) ---------- */
+  .card{background:var(--card); border:1px solid var(--line); border-radius:8px; box-shadow:0 18px 34px -26px rgba(21,52,40,0.4);}
+
+  /* ---------- hero: split, emerald panel ---------- */
+  .hero{
+    position:relative; overflow:hidden; padding:76px 0 96px;
+    background:radial-gradient(ellipse 1000px 600px at 15% 0%, var(--emerald-soft), var(--emerald) 55%, var(--bg-deep) 100%);
+    border-bottom:1px solid var(--line-gold);
+  }
+  .hero-grid{display:grid; grid-template-columns:1.05fr 0.95fr; gap:70px; align-items:center; position:relative; z-index:1;}
+  .hero-text h1{font-family:'Playfair Display',serif; font-size:clamp(2.7rem,4.8vw,4.1rem); line-height:1.05; margin:20px 0 22px; color:var(--gold-soft);}
+  .hero-text h1 em{font-style:italic; color:var(--ivory);}
+  .hero-text .lede{font-size:1.05rem; color:rgba(241,233,216,0.78); line-height:1.8; max-width:440px; margin:0 0 34px;}
+  .hero-actions{display:flex; gap:14px; flex-wrap:wrap;}
+  .hero-media{position:relative;}
+  .media-frame{
+    aspect-ratio:4/5; border:1px solid var(--line-gold); border-radius:8px;
+    background:var(--emerald); display:flex; align-items:center; justify-content:center;
+    position:relative; overflow:hidden;
+  }
+  .media-frame svg{width:58%; height:58%; opacity:0.92;}
+  .media-frame::after{content:''; position:absolute; inset:10px; border:1px solid rgba(246,242,231,0.18); border-radius:5px; pointer-events:none;}
+  .media-caption{margin-top:14px; display:flex; justify-content:space-between; font-size:0.68rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--ink-soft);}
+
+  /* ---------- ledger strip (signature element) ---------- */
+  .ledger{background:var(--emerald); color:var(--ivory);}
+  .ledger-inner{display:flex; align-items:center; justify-content:space-between; padding:16px 32px; gap:20px; flex-wrap:wrap;}
+  .ledger-left{display:flex; align-items:center; gap:14px; flex-wrap:wrap;}
+  .ledger-dot{width:7px; height:7px; border-radius:50%; background:#7fbf9f; flex:0 0 auto; animation:pulse 2.4s ease-in-out infinite;}
+  @keyframes pulse{0%,100%{opacity:1;} 50%{opacity:0.35;}}
+  .ledger-text{font-family:'Space Mono',monospace; font-size:0.78rem; letter-spacing:0.02em; color:rgba(246,242,231,0.9);}
+  .ledger-cta{font-family:'Space Mono',monospace; font-size:0.78rem; letter-spacing:0.02em; color:var(--gold-soft); white-space:nowrap;}
+  .ledger-cta:hover{color:var(--ivory);}
+
+  /* ---------- section shared ---------- */
+  section{padding:96px 0; position:relative;}
+  .section-head{max-width:640px; margin:0 0 48px;}
+  .section-head.center{text-align:center; margin-left:auto; margin-right:auto;}
+  .section-head h2{font-size:clamp(2rem,3.6vw,2.7rem); margin-top:10px;}
+  .section-head p{margin-top:14px; color:var(--ink-soft); font-size:1.02rem; line-height:1.7;}
+
+  /* ---------- gallery: editorial masonry ---------- */
+  .gallery-grid{
+    column-count:4; column-gap:16px;
+  }
+  .gallery-grid figure{
+    margin:0 0 16px; position:relative; border-radius:4px; overflow:hidden; break-inside:avoid;
+    border:1px solid var(--line-gold); display:flex; align-items:center; justify-content:center;
+    background:var(--card); transition:border-color .3s ease, transform .3s ease, box-shadow .3s ease;
+  }
+  .gallery-grid figure.gs-1{aspect-ratio:3/4;}
+  .gallery-grid figure.gs-2{aspect-ratio:1/1;}
+  .gallery-grid figure.gs-3{aspect-ratio:4/5;}
+  .gallery-grid figure.gs-4{aspect-ratio:3/5;}
+  .gallery-grid figure.gs-5{aspect-ratio:1/1;}
+  .gallery-grid figure.gs-6{aspect-ratio:4/3;}
+  .gallery-grid figure:hover{border-color:var(--gold); transform:translateY(-3px); box-shadow:0 20px 34px -18px rgba(0,0,0,0.55);}
+  .gallery-grid figure img{width:100%; height:100%; object-fit:cover; position:absolute; inset:0;}
+  .gallery-grid figure::after{
+    content:''; position:absolute; inset:0; background:linear-gradient(180deg, rgba(21,52,40,0.05), rgba(9,26,19,0.75));
+    opacity:0; transition:opacity .35s ease; pointer-events:none;
+  }
+  .gallery-grid figure:hover::after{opacity:1;}
+  .gallery-grid figure figcaption{
+    position:absolute; left:14px; right:14px; bottom:14px; z-index:1;
+    font-family:'Space Mono',monospace; font-size:0.68rem; letter-spacing:0.08em; text-transform:uppercase;
+    color:var(--gold-soft); opacity:0; transform:translateY(8px); transition:opacity .35s ease, transform .35s ease;
+  }
+  .gallery-grid figure:hover figcaption{opacity:1; transform:translateY(0);}
+  .gallery-grid svg{width:34%; height:34%; opacity:0.55;}
+  .gallery-note{margin-top:22px; color:var(--ink-soft); font-family:'Space Mono',monospace; font-size:0.72rem; letter-spacing:0.1em; text-transform:uppercase;}
+  @media (max-width:920px){ .gallery-grid{column-count:2;} }
+
+  /* ---------- services preview: rows, not cards ---------- */
+  .service-rows{border-top:1px solid var(--line);}
+  .service-row{display:flex; align-items:baseline; justify-content:space-between; gap:24px; padding:22px 0; border-bottom:1px solid var(--line);}
+  .service-row-name h3{font-size:1.2rem; margin-bottom:4px;}
+  .service-row-name p{margin:0; color:var(--ink-soft); font-size:0.88rem; max-width:460px; line-height:1.6;}
+  .service-row-price{font-family:'Space Mono',monospace; font-size:1rem; color:var(--gold-soft); white-space:nowrap; text-align:right;}
+  .service-row-price small{display:block; font-size:0.62rem; letter-spacing:0.06em; text-transform:uppercase; color:var(--ink-soft); margin-top:3px; font-family:'Inter',sans-serif;}
+  .service-row-price.ask{color:var(--gold); font-style:italic; font-family:'Fraunces',serif; font-size:0.95rem;}
+  .services-more{margin-top:28px;}
+
+  /* ---------- about: split reversed ---------- */
+  .about-grid{display:grid; grid-template-columns:1.1fr 0.9fr; gap:60px; align-items:center;}
+  .about-frame{aspect-ratio:3/4; border:1px solid var(--line-gold); border-radius:8px; background:var(--ivory-deep); display:flex; align-items:center; justify-content:center;}
+  .about-frame svg{width:46%; height:46%; opacity:0.8;}
+  .about-text h2{font-size:clamp(2rem,3.8vw,2.6rem); margin-bottom:18px;}
+  .about-text p{color:var(--ink-soft); line-height:1.8; margin-bottom:16px; max-width:480px;}
+  .locale-badge{display:inline-flex; align-items:center; gap:6px; padding:6px 14px; margin-bottom:16px; border:1px solid var(--line); border-radius:3px; font-family:'Space Mono',monospace; font-size:0.66rem; letter-spacing:0.08em; text-transform:uppercase; color:var(--gold-soft);}
+  .about-sign{margin-top:20px; font-family:'Fraunces',serif; font-style:italic; font-size:1.2rem; color:var(--gold);}
+
+  /* ---------- reviews ---------- */
+  .review-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:0; border-top:1px solid var(--line); border-left:1px solid var(--line);}
+  .review-card{padding:34px 30px; border-right:1px solid var(--line); border-bottom:1px solid var(--line);}
+  .review-stars{font-family:'Space Mono',monospace; color:var(--gold); font-size:0.85rem; letter-spacing:2px; margin-bottom:14px;}
+  .review-card p{margin:0 0 16px; font-style:italic; font-family:'Fraunces',serif; font-size:1.08rem; line-height:1.6; color:var(--ink);}
+  .review-name{font-family:'Space Mono',monospace; font-size:0.68rem; letter-spacing:0.08em; text-transform:uppercase; color:var(--ink-soft);}
+
+  /* ---------- contact ---------- */
+  .contact-grid{display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:start;}
+  .contact-info h2{font-size:clamp(2rem,3.8vw,2.6rem); margin-bottom:16px;}
+  .contact-info p{color:var(--ink-soft); line-height:1.8; margin-bottom:22px; max-width:440px;}
+  .contact-links{display:flex; flex-direction:column; gap:1px; border:1px solid var(--line); border-radius:6px; overflow:hidden;}
+  .ig-link{display:flex; align-items:center; gap:12px; padding:18px 20px; font-size:0.92rem; color:var(--gold-soft); background:var(--card); border-bottom:1px solid var(--line); transition:background .2s ease;}
+  .ig-link:last-child{border-bottom:none;}
+  .ig-link:hover{background:var(--ivory-deep);}
+  .ig-link svg{width:18px; height:18px; flex:0 0 auto;}
+
+  /* ---------- footer ---------- */
+  footer{background:var(--emerald); color:var(--ivory); padding:60px 0 30px; border-top:3px solid var(--gold);}
+  footer .wrap{display:flex; flex-direction:column; align-items:center; text-align:center;}
+  footer .brand-word{color:var(--ivory);}
+  footer .brand-sub{color:var(--gold-soft);}
+  footer p{color:rgba(246,242,231,0.65); font-size:0.85rem; margin:5px 0; font-family:'Inter',sans-serif;}
+  footer .foot-links{display:flex; justify-content:center; gap:22px; margin:22px 0; list-style:none; padding:0; flex-wrap:wrap;}
+  footer .foot-links a{font-size:0.74rem; letter-spacing:0.08em; text-transform:uppercase; color:rgba(246,242,231,0.85);}
+  footer .foot-links a:hover{color:var(--gold-soft);}
+
+  /* ---------- floating cta ---------- */
+  .floating-cta{
+    position:fixed; bottom:24px; right:24px; z-index:90;
+    display:inline-flex; align-items:center; gap:8px;
+    padding:14px 24px; border-radius:3px; background:var(--emerald); color:var(--ivory);
+    font-size:0.78rem; letter-spacing:0.06em; text-transform:uppercase;
+    box-shadow:0 16px 32px -12px rgba(21,52,40,0.55);
+    opacity:0; transform:translateY(16px); pointer-events:none;
+    transition:opacity .3s ease, transform .3s ease, background .25s ease;
+  }
+  .floating-cta.show{opacity:1; transform:translateY(0); pointer-events:auto;}
+  .floating-cta:hover{background:var(--gold); color:var(--bg-deep);}
+  .floating-cta svg{width:13px; height:13px;}
+
+  .reveal{opacity:0; transform:translateY(18px); transition:opacity .6s ease, transform .6s ease;}
+  .reveal.in{opacity:1; transform:translateY(0);}
+
+  @media (max-width:920px){
+    .hero-grid{grid-template-columns:1fr; gap:40px;}
+    .hero-media{max-width:360px;}
+    .about-grid{grid-template-columns:1fr;}
+    .about-frame{max-width:320px; margin:0 auto;}
+    .contact-grid{grid-template-columns:1fr;}
+  }
+  @media (max-width:600px){ .gallery-grid{column-count:1;} }
+  @media (max-width:760px){
+    nav ul{display:none;}
+    .nav-cta{display:none;}
+    .menu-toggle{display:block;}
+    .mobile-panel.open{display:flex;}
+    .mobile-panel{display:none; flex-direction:column; gap:2px; border-bottom:1px solid var(--line); background:var(--bg);}
+    .mobile-panel a{padding:14px 32px; font-size:0.85rem; letter-spacing:0.04em; color:var(--ink); border-bottom:1px solid var(--line);}
+    .mobile-panel a.mobile-cta{background:var(--emerald); color:var(--ivory); text-align:center;}
+    section{padding:64px 0;}
+    .service-row{flex-direction:column; align-items:flex-start; gap:8px;}
+    .service-row-price{text-align:left;}
+    .ledger-inner{flex-direction:column; align-items:flex-start;}
+  }
+
+  /* ---------- page loader ---------- */
+  .page-loader{
+    position:fixed; inset:0; z-index:9999;
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:16px;
+    background:var(--bg);
+    transition:opacity .5s ease, visibility .5s ease;
+  }
+  .page-loader.loader-hidden{opacity:0; visibility:hidden; pointer-events:none;}
+  .loader-mark{width:44px; height:44px; opacity:0; animation:loaderIn 1.4s ease-in-out infinite;}
+  @keyframes loaderIn{0%,100%{opacity:0.25;} 50%{opacity:1;}}
+  .loader-word{font-family:'Space Mono',monospace; font-size:0.85rem; letter-spacing:0.14em; text-transform:uppercase; color:var(--gold-soft);}
+  @media (prefers-reduced-motion: reduce){ .loader-mark{animation:none; opacity:1;} }
+</style>
+</head>
+<body>
+<div id="pageLoader" class="page-loader" aria-hidden="true">
+  <svg class="loader-mark" viewBox="0 0 48 48" fill="none" stroke="#c9a961" stroke-width="1.4">
+    <rect x="14" y="6" width="20" height="30" rx="10"/>
+    <path d="M24 36v6M17 44h14"/>
+  </svg>
+  <p class="loader-word">Lauren Does Nails</p>
+</div>
+<script>
+  (function(){
+    var loader = document.getElementById('pageLoader');
+    if(!loader) return;
+    document.documentElement.style.overflow = 'hidden';
+    var minTime = new Promise(function(res){ setTimeout(res, 2000); });
+    var pageReady = new Promise(function(res){
+      if(document.readyState === 'complete') res();
+      else window.addEventListener('load', res);
+    });
+    Promise.all([minTime, pageReady]).then(function(){
+      loader.classList.add('loader-hidden');
+      document.documentElement.style.overflow = '';
+      setTimeout(function(){ if(loader.parentNode) loader.remove(); }, 550);
+    });
+  })();
+</script>
+
+<header class="topbar">
+  <div class="topbar-inner wrap">
+    <a href="index.html" class="brand">
+      <svg viewBox="0 0 48 48" fill="none" stroke="#c9a961" stroke-width="1.4" aria-hidden="true"><rect x="14" y="6" width="20" height="30" rx="10"/><path d="M24 36v6M17 44h14"/></svg>
+      <span><span class="brand-word">Lauren</span><span class="brand-sub">Does Nails</span></span>
+    </a>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <a href="book.html" class="nav-cta">Book Now</a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Open menu">&#9776;</button>
+  </div>
+  <div class="mobile-panel" id="mobilePanel">
+    <a href="index.html">Home</a>
+    <a href="services.html">Services</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+    <a href="book.html" class="mobile-cta">Book Now</a>
+  </div>
+</header>
+
+<section class="hero">
+  <span class="sparkle" style="top:12%; left:6%; width:22px; height:22px; animation-delay:0s;" aria-hidden="true"><svg viewBox="0 0 24 24" fill="#e6cc8f"><path d="M12 0l1.8 8.2L22 10l-8.2 1.8L12 20l-1.8-8.2L2 10l8.2-1.8z"/></svg></span>
+  <span class="sparkle" style="top:68%; left:3%; width:14px; height:14px; animation-delay:1.2s;" aria-hidden="true"><svg viewBox="0 0 24 24" fill="#e6cc8f"><path d="M12 0l1.8 8.2L22 10l-8.2 1.8L12 20l-1.8-8.2L2 10l8.2-1.8z"/></svg></span>
+  <span class="sparkle" style="top:22%; left:47%; width:12px; height:12px; animation-delay:2.1s;" aria-hidden="true"><svg viewBox="0 0 24 24" fill="#e6cc8f"><path d="M12 0l1.8 8.2L22 10l-8.2 1.8L12 20l-1.8-8.2L2 10l8.2-1.8z"/></svg></span>
+  <span class="sparkle" style="top:80%; left:52%; width:18px; height:18px; animation-delay:0.7s;" aria-hidden="true"><svg viewBox="0 0 24 24" fill="#e6cc8f"><path d="M12 0l1.8 8.2L22 10l-8.2 1.8L12 20l-1.8-8.2L2 10l8.2-1.8z"/></svg></span>
+  <div class="wrap hero-grid">
+    <div class="hero-text">
+      <span class="eyebrow">Licensed Nail Tech · Austin, TX</span>
+      <h1>Nail dreams,<br><em>built to last.</em></h1>
+      <p class="lede">GelX, acrylic, BIAB (Luminary), and hard gel — sharp lines and strong structure, done by hand with zero rush.</p>
+      <div class="hero-actions">
+        <a href="book.html" class="btn-primary">
+          Book Now
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a href="services.html" class="btn-ghost">See Pricing</a>
+      </div>
+    </div>
+    <div class="hero-media">
+      <div class="media-frame">
+        <svg viewBox="0 0 100 100" fill="none" stroke="#f6f2e7" stroke-width="1.2" aria-hidden="true">
+          <path d="M50 88 C34 78 26 62 26 44 C26 26 36 12 50 12 C64 12 74 26 74 44 C74 62 66 78 50 88 Z"/>
+          <path d="M50 12 L50 30M38 20 L44 33M62 20 L56 33"/>
+          <circle cx="50" cy="50" r="3" fill="#a9823f" stroke="none"/>
+        </svg>
+      </div>
+      <div class="media-caption mono">
+        <span>GelX · Acrylic · BIAB · Hard Gel</span>
+        <span>Est. Austin, TX</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="ledger">
+  <div class="ledger-inner wrap">
+    <div class="ledger-left">
+      <span class="ledger-dot" aria-hidden="true"></span>
+      <span class="ledger-text">Now booking — response within 24 hrs</span>
+    </div>
+    <a href="book.html" class="ledger-cta">Reserve your set →</a>
+  </div>
+</div>
+
+<section id="gallery">
+  <span class="sparkle" style="top:6%; right:8%; width:16px; height:16px; animation-delay:1.6s;" aria-hidden="true"><svg viewBox="0 0 24 24" fill="#c9a961"><path d="M12 0l1.8 8.2L22 10l-8.2 1.8L12 20l-1.8-8.2L2 10l8.2-1.8z"/></svg></span>
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Recent Work</span>
+      <h2>Gallery</h2>
+      <p>A peek at recent sets — swap these placeholders for your favorite client photos any time from the admin panel.</p>
+    </div>
+
+    <div class="gallery-grid reveal" id="galleryGrid">
+      <figure class="gs-1"><svg viewBox="0 0 24 24" fill="none" stroke="#c9a961" stroke-width="1.3"><path d="M12 21s7-6.5 7-12a7 7 0 10-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="9" r="2.4"/></svg><figcaption>Gilded Almond</figcaption></figure>
+      <figure class="gs-4"><svg viewBox="0 0 24 24" fill="none" stroke="#a9823f" stroke-width="1.3"><path d="M12 2v20M2 12h20"/></svg><figcaption>Structured Square</figcaption></figure>
+      <figure class="gs-2"><svg viewBox="0 0 24 24" fill="none" stroke="#c9a961" stroke-width="1.3"><circle cx="12" cy="12" r="8"/></svg><figcaption>Hard Gel Round</figcaption></figure>
+      <figure class="gs-3"><svg viewBox="0 0 24 24" fill="none" stroke="#a9823f" stroke-width="1.3"><path d="M4 12h16M12 4v16"/></svg><figcaption>BIAB Fill</figcaption></figure>
+      <figure class="gs-5"><svg viewBox="0 0 24 24" fill="none" stroke="#c9a961" stroke-width="1.3"><rect x="4" y="4" width="16" height="16" rx="2"/></svg><figcaption>GelX Set</figcaption></figure>
+      <figure class="gs-6"><svg viewBox="0 0 24 24" fill="none" stroke="#a9823f" stroke-width="1.3"><path d="M6 6l12 12M18 6L6 18"/></svg><figcaption>Acrylic Coffin</figcaption></figure>
+    </div>
+    <p class="gallery-note">gilded sets, done right</p>
+  </div>
+</section>
+
+<section id="services">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">What I Offer</span>
+      <h2>Popular Services</h2>
+      <p>A few favorites to start — see the full menu for the complete GelX, acrylic, BIAB &amp; hard gel lineup.</p>
+    </div>
+
+    <div class="service-rows reveal" id="homeServiceGrid"></div>
+    <a href="services.html" class="btn-ghost services-more">View Full Menu</a>
+  </div>
+</section>
+
+<section id="reviews" style="padding-bottom:0;">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Client Love</span>
+      <h2>What Clients Say</h2>
+    </div>
+  </div>
+  <div class="review-grid">
+    <div class="review-card reveal">
+      <div class="review-stars">★★★★★</div>
+      <p>Best GelX set I've ever had — the shape was exactly what I sent as inspo and it lasted a full five weeks.</p>
+      <span class="review-name">— Client review</span>
+    </div>
+    <div class="review-card reveal">
+      <div class="review-stars">★★★★★</div>
+      <p>Super clean application, sanitized station, and she actually listens when you describe what you want.</p>
+      <span class="review-name">— Client review</span>
+    </div>
+    <div class="review-card reveal">
+      <div class="review-stars">★★★★★</div>
+      <p>The BIAB held up perfectly for weeks with zero lifting. Already rebooked for my next fill.</p>
+      <span class="review-name">— Client review</span>
+    </div>
+  </div>
+  <!-- Placeholder reviews above — swap in real client testimonials any time. -->
+</section>
+
+<section id="about">
+  <div class="wrap about-grid">
+    <div class="about-text reveal">
+      <span class="locale-badge">
+        <svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s7-6.5 7-12a7 7 0 10-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="9" r="2.2"/></svg>
+        Austin, TX
+      </span>
+      <h2>Hi, I'm Lauren.</h2>
+      <p>Licensed nail tech obsessed with strong structure and sharp, clean sets — GelX, acrylic, BIAB (Luminary), and hard gel, all done by hand with zero rush. If you can dream it, we can build it on your nails.</p>
+      <p>Every appointment is sanitized, unhurried, and built around what actually holds up for your hands and your week.</p>
+      <p class="about-sign">book your set below</p>
+    </div>
+    <div class="about-frame reveal">
+      <svg viewBox="0 0 100 100" fill="none" stroke="#c9a961" stroke-width="1.2">
+        <path d="M50 88 C34 78 26 62 26 44 C26 26 36 12 50 12 C64 12 74 26 74 44 C74 62 66 78 50 88 Z"/>
+        <path d="M50 12 L50 30M38 20 L44 33M62 20 L56 33"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section id="contact" style="border-top:1px solid var(--line);">
+  <div class="wrap contact-grid">
+    <div class="contact-info reveal">
+      <span class="eyebrow">Get In Touch</span>
+      <h2>Ready When You Are</h2>
+      <p>Ready to book a specific time? Use the Book Now button. For anything else — a quick question, or sending over inspo photos — WhatsApp or Instagram are the fastest way to reach me.</p>
+      <a href="book.html" class="btn-primary">
+        Book Now
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+    </div>
+    <div class="contact-links reveal">
+      <a class="ig-link" id="whatsappLink" href="http://wa.me/15125550142" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 11.5a8.5 8.5 0 01-12.4 7.5L3 20l1.1-5.5A8.5 8.5 0 1121 11.5z"/></svg>
+        WhatsApp
+      </a>
+      <a class="ig-link" id="instagramLink" href="https://instagram.com/lauren_does_nails" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg>
+        <span id="instagramLabel">@lauren_does_nails</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <a href="index.html" class="brand" style="justify-content:center;">
+      <svg viewBox="0 0 48 48" fill="none" stroke="#f6f2e7" stroke-width="1.4" aria-hidden="true"><rect x="14" y="6" width="20" height="30" rx="10"/><path d="M24 36v6M17 44h14"/></svg>
+      <span><span class="brand-word">Lauren</span><span class="brand-sub">Does Nails</span></span>
+    </a>
+    <ul class="foot-links">
+      <li><a href="services.html">Services</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a href="https://instagram.com/lauren_does_nails" target="_blank" rel="noopener">Instagram</a></li>
+    </ul>
+    <p>Licensed Nail Tech in Austin, TX · GelX · Acrylic · BIAB · Hard Gel</p>
+    <p>&copy; <span id="year"></span> Lauren Does Nails. All rights reserved.</p>
+  </div>
+</footer>
+
+<a href="book.html" class="floating-cta" id="floatingCta">
+  Book Now
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+</a>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  const menuToggle = document.getElementById('menuToggle');
+  const mobilePanel = document.getElementById('mobilePanel');
+  menuToggle.addEventListener('click', () => mobilePanel.classList.toggle('open'));
+  mobilePanel.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mobilePanel.classList.remove('open')));
+
+  const floatingCta = document.getElementById('floatingCta');
+  const heroEl = document.querySelector('.hero');
+  const ctaObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => { floatingCta.classList.toggle('show', !entry.isIntersecting); });
+  }, { threshold: 0 });
+  if(heroEl) ctaObserver.observe(heroEl);
+
+  function observeReveals(){
+    const revealEls = document.querySelectorAll('.reveal:not(.observed)');
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(entry => { if(entry.isIntersecting){ entry.target.classList.add('in'); } });
+    }, {threshold:0.15});
+    revealEls.forEach(el => { el.classList.add('observed'); io.observe(el); });
+  }
+  observeReveals();
+</script>
+
+<script type="module">
+  import { getActiveServices, getGalleryImages, getBusinessSettings, formatServicePrice } from './site-data.js';
+
+  function escapeHtml(str){
+    const d = document.createElement('div');
+    d.textContent = str || '';
+    return d.innerHTML;
+  }
+
+  async function renderHomeServices(){
+    const grid = document.getElementById('homeServiceGrid');
+    const services = await getActiveServices();
+    const featured = services.filter(s => s.featured);
+    const toShow = (featured.length > 0 ? featured : services).slice(0, 5);
+
+    if(toShow.length === 0){
+      grid.innerHTML = '<p style="color:var(--ink-soft); font-style:italic; font-family:\'Fraunces\',serif;">The menu is being updated — check back soon.</p>';
+      return;
+    }
+
+    grid.innerHTML = toShow.map(s => {
+      const priceInfo = formatServicePrice(s);
+      const priceHtml = priceInfo.isAsk
+        ? `<div class="service-row-price ask">Ask for pricing</div>`
+        : `<div class="service-row-price">${priceInfo.label}${priceInfo.sub ? `<small>${priceInfo.sub}</small>` : ''}</div>`;
+      return `
+        <div class="service-row reveal">
+          <div class="service-row-name">
+            <h3>${escapeHtml(s.name)}</h3>
+            <p>${escapeHtml(s.description || '')}</p>
+          </div>
+          ${priceHtml}
+        </div>`;
+    }).join('');
+
+    observeReveals();
+  }
+
+  async function renderGallery(){
+    const photos = await getGalleryImages();
+    if(photos.length === 0) return; // keep the placeholder icons until she uploads photos
+    const grid = document.getElementById('galleryGrid');
+    const sizeClasses = ['gs-1','gs-2','gs-3','gs-4','gs-5','gs-6'];
+    grid.innerHTML = photos.map((p, i) => `
+      <figure class="${sizeClasses[i % sizeClasses.length]}">
+        <img src="${p.url}" alt="${escapeHtml(p.caption || 'Nail art by Lauren')}">
+        ${p.caption ? `<figcaption>${escapeHtml(p.caption)}</figcaption>` : ''}
+      </figure>
+    `).join('');
+    observeReveals();
+  }
+
+  async function applyContactSettings(){
+    const settings = await getBusinessSettings();
+    if(!settings || !settings.contact) return;
+    const { whatsapp, instagram, location } = settings.contact;
+    if(whatsapp){
+      const link = document.getElementById('whatsappLink');
+      if(link) link.href = `https://wa.me/${whatsapp.replace(/\D/g, '')}`;
+    }
+    if(instagram){
+      const handle = instagram.replace(/^@/, '');
+      const link = document.getElementById('instagramLink');
+      const label = document.getElementById('instagramLabel');
+      if(link) link.href = `https://instagram.com/${handle}`;
+      if(label) label.textContent = `@${handle}`;
+    }
+    if(location){
+      document.querySelectorAll('.js-location').forEach(el => { el.textContent = location; });
+    }
+  }
+
+  renderHomeServices();
+  renderGallery();
+  applyContactSettings();
+</script>
+
+</body>
+</html>
