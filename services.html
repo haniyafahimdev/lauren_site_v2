@@ -61,11 +61,16 @@
   .category-rule{height:1px; flex:1; background:var(--line);}
 
   .service-rows{border-top:1px solid var(--line);}
-  .service-row{display:flex; align-items:baseline; justify-content:space-between; gap:24px; padding:22px 0; border-bottom:1px solid var(--line); transition:background .2s ease;}
-  .service-row:hover{background:var(--card);}
+  .service-row{
+    display:flex; align-items:baseline; justify-content:space-between; gap:24px;
+    padding:24px 6px; border-bottom:1px solid var(--line); border-left:2px solid transparent;
+    border-radius:4px; transition:background .25s ease, padding .25s ease, border-color .25s ease;
+  }
+  .service-row:hover{background:rgba(201,169,97,0.06); padding-left:20px; padding-right:16px; border-left-color:var(--gold);}
   .service-row-name{display:flex; align-items:baseline; gap:10px; flex:1;}
   .service-row-name .badge{font-family:'Space Mono',monospace; font-size:0.6rem; letter-spacing:0.08em; text-transform:uppercase; color:var(--gold); border:1px solid var(--line-gold); border-radius:3px; padding:2px 7px; white-space:nowrap;}
-  .service-row-name-inner h3{font-size:1.15rem; margin-bottom:4px;}
+  .service-row-name-inner h3{font-size:1.15rem; margin-bottom:4px; transition:color .25s ease;}
+  .service-row:hover .service-row-name-inner h3{color:var(--gold-soft);}
   .service-row-name-inner p{margin:0; color:var(--ink-soft); font-size:0.86rem; max-width:460px; line-height:1.6;}
   .service-row-price{font-family:'Space Mono',monospace; font-size:1.02rem; color:var(--gold-soft); white-space:nowrap; text-align:right;}
   .service-row-price small{display:block; font-size:0.6rem; letter-spacing:0.06em; text-transform:uppercase; color:var(--ink-soft); margin-top:3px; font-family:'Inter',sans-serif;}
