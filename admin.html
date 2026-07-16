@@ -141,7 +141,7 @@
     transition:border-color .2s ease, box-shadow .2s ease;
   }
   .field input[type=date]::-webkit-calendar-picker-indicator, .field input[type=time]::-webkit-calendar-picker-indicator{
-    filter:invert(74%) sepia(24%) saturate(716%) hue-rotate(357deg) brightness(96%) contrast(92%);
+    filter:invert(80%) sepia(20%) saturate(600%) hue-rotate(357deg) brightness(105%) contrast(88%);
     cursor:pointer; opacity:0.9;
   }
   .field input::placeholder, .field textarea::placeholder{color:var(--ink-soft);}
@@ -190,16 +190,26 @@
   .hours-times input{padding:8px 10px; border-radius:4px; border:1px solid var(--line-gold); background:var(--card); color:var(--ink); font-family:inherit; color-scheme:dark; outline:none; transition:border-color .2s ease;}
   .hours-times input:focus{border-color:var(--gold);}
   .hours-times input::-webkit-calendar-picker-indicator{
-    filter:invert(74%) sepia(24%) saturate(716%) hue-rotate(357deg) brightness(96%) contrast(92%);
+    filter:invert(80%) sepia(20%) saturate(600%) hue-rotate(357deg) brightness(105%) contrast(88%);
     cursor:pointer; opacity:0.9;
   }
   .hours-closed-label{font-size:0.82rem; color:var(--ink-soft); font-style:italic;}
 
   .blocked-list{display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px;}
-  .blocked-chip{display:flex; align-items:center; gap:8px; padding:8px 14px; border-radius:4px; background:var(--ivory-deep); border:1px solid var(--line); font-size:0.85rem;}
+  .blocked-chip{display:flex; align-items:center; gap:8px; padding:8px 14px; border-radius:4px; background:var(--ivory-deep); border:1px solid var(--line-gold); font-size:0.85rem;}
   .blocked-chip button{background:none; border:none; cursor:pointer; color:var(--ink-soft); font-size:0.8rem;}
   .add-blocked-row{display:flex; gap:10px; align-items:center;}
   .add-blocked-row input{flex:1;}
+  .add-blocked-row input[type=date]{
+    padding:11px 13px; border-radius:5px; border:1px solid var(--line-gold); background:var(--card);
+    color:var(--ink); font-family:'Inter',sans-serif; font-size:0.95rem; outline:none; color-scheme:dark;
+    transition:border-color .2s ease, box-shadow .2s ease;
+  }
+  .add-blocked-row input[type=date]:focus{border-color:var(--gold); box-shadow:0 0 0 3px rgba(201,169,97,0.15);}
+  .add-blocked-row input[type=date]::-webkit-calendar-picker-indicator{
+    filter:invert(80%) sepia(20%) saturate(600%) hue-rotate(357deg) brightness(105%) contrast(88%);
+    cursor:pointer; opacity:0.9;
+  }
 
   .save-bar{display:flex; justify-content:flex-end; margin-top:8px;}
   .save-msg{font-family:'Space Mono',monospace; font-size:0.8rem; color:var(--gold-soft); margin-right:14px; align-self:center; opacity:0; transition:opacity .3s;}
