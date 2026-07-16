@@ -166,8 +166,14 @@
 
   /* ---------- services preview: rows, not cards ---------- */
   .service-rows{border-top:1px solid var(--line);}
-  .service-row{display:flex; align-items:baseline; justify-content:space-between; gap:24px; padding:22px 0; border-bottom:1px solid var(--line);}
-  .service-row-name h3{font-size:1.2rem; margin-bottom:4px;}
+  .service-row{
+    display:flex; align-items:baseline; justify-content:space-between; gap:24px;
+    padding:24px 6px; border-bottom:1px solid var(--line); border-left:2px solid transparent;
+    border-radius:4px; transition:background .25s ease, padding .25s ease, border-color .25s ease;
+  }
+  .service-row:hover{background:rgba(201,169,97,0.06); padding-left:20px; padding-right:16px; border-left-color:var(--gold);}
+  .service-row-name h3{font-size:1.2rem; margin-bottom:4px; transition:color .25s ease;}
+  .service-row:hover .service-row-name h3{color:var(--gold-soft);}
   .service-row-name p{margin:0; color:var(--ink-soft); font-size:0.88rem; max-width:460px; line-height:1.6;}
   .service-row-price{font-family:'Space Mono',monospace; font-size:1rem; color:var(--gold-soft); white-space:nowrap; text-align:right;}
   .service-row-price small{display:block; font-size:0.62rem; letter-spacing:0.06em; text-transform:uppercase; color:var(--ink-soft); margin-top:3px; font-family:'Inter',sans-serif;}
